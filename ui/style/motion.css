@@ -1,0 +1,123 @@
+/* 所有过渡都在这里。原则：由手直接控制的（拖动、平移）不加，只给结果加，而且都很短。 */
+:root {
+  --slide: 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --quick: 130ms ease-out;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0.2;
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.985);
+  }
+}
+
+button {
+  transition:
+    background-color var(--quick),
+    color var(--quick),
+    border-color var(--quick);
+}
+
+.disclosure > :is(use, svg) {
+  transition: opacity var(--quick);
+}
+
+.disclosure > .lucide-chevron-right,
+.canvas[data-tool='select'] .disclosure:hover > use {
+  opacity: 0;
+}
+
+.canvas[data-tool='select'] .disclosure:hover > .lucide-chevron-right {
+  opacity: 1;
+}
+
+[aria-expanded] .lucide-chevron-right path {
+  transform-origin: center;
+  transform-box: fill-box;
+  transition: transform var(--quick);
+}
+
+[aria-expanded='true'] .lucide-chevron-right path {
+  transform: rotate(90deg);
+}
+
+.canvas,
+.matrix {
+  animation: appear var(--quick);
+}
+
+menu,
+.cluster .rest {
+  animation: pop var(--quick);
+}
+
+.canvas svg g[opacity] {
+  transition: opacity 160ms ease-out;
+}
+
+.canvas [data-hit^='row:'] :is(rect, text) {
+  transition:
+    fill 160ms ease-out,
+    opacity 160ms ease-out;
+}
+
+.canvas [data-move^='flow:'] path[stroke-width] {
+  transition:
+    stroke 160ms ease-out,
+    stroke-width 160ms ease-out;
+}
+
+.canvas [data-move^='flow:'] polygon {
+  transition: fill 160ms ease-out;
+}
+
+.canvas .port circle {
+  transition:
+    r var(--quick),
+    stroke var(--quick),
+    stroke-width var(--quick),
+    stroke-opacity var(--quick);
+}
+
+.canvas[data-lod='near'] .lod:not(.near),
+.canvas[data-lod='mid'] .lod:not(.mid),
+.canvas[data-lod='map'] .lod:not(.map) {
+  display: none;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.canvas svg .lod {
+  transition:
+    opacity 100ms ease-out,
+    display 100ms allow-discrete;
+
+  @starting-style {
+    opacity: 0;
+  }
+}
+
+.canvas .shell rect {
+  transition:
+    width var(--slide),
+    height var(--slide);
+}
+
+.canvas[data-grabbing] svg * {
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

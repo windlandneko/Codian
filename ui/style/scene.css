@@ -1,0 +1,57 @@
+/* 场景里只有悬停效果要靠 CSS，其余样式都写在 SVG 属性上，导出时才不会丢 */
+.canvas g:hover > .row {
+  fill: color-mix(in srgb, var(--text) 6%, transparent);
+}
+
+.canvas[data-tool='select'] [data-symbols],
+.canvas[data-tool='select'] .port {
+  cursor: pointer;
+}
+
+.canvas[data-tool='select'][data-wiring] .port {
+  cursor: crosshair;
+}
+
+.canvas [data-hit]:not(:hover) .lod.map [data-fold] {
+  visibility: hidden;
+}
+
+.canvas[data-tool='select'] [data-hit]:hover [data-open-preview] {
+  opacity: 0.72;
+}
+.canvas[data-tool='select'] [data-hit] [data-open-preview]:hover {
+  opacity: 1;
+}
+.canvas[data-tool='select'] [data-open-preview]:hover > rect {
+  opacity: 0.1;
+}
+.canvas[data-tool='select'] [data-open-preview],
+.canvas[data-tool='select'] [data-fold] {
+  cursor: pointer;
+}
+
+.canvas [data-hit^='row:']:not(:hover) .port[opacity='0'] {
+  pointer-events: none;
+}
+
+.canvas .picked,
+.canvas[data-tool='select'] [data-hit^='row:']:hover .port {
+  opacity: 1;
+}
+
+.canvas[data-tool='select'] [data-hit^='row:']:hover .port circle {
+  r: var(--radius);
+  stroke-width: 1.5;
+  stroke: var(--chosen);
+  stroke-opacity: 1;
+}
+
+.canvas[data-tool='select'] [data-hit^='row:']:hover .port text:not(.none) {
+  opacity: 1;
+  font-weight: 800;
+}
+
+.canvas[data-tool='select'] [data-hit^='outer:'],
+.canvas[data-tool='select'] [data-hit^='edge:'] {
+  cursor: pointer;
+}

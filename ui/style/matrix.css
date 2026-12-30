@@ -1,0 +1,71 @@
+.matrix {
+  flex: 1;
+  display: grid;
+  grid-template: var(--label) minmax(0, 1fr) / var(--label) minmax(0, 1fr);
+  min-height: 0;
+  user-select: none;
+  touch-action: none;
+  cursor: grab;
+}
+
+.matrix:active {
+  cursor: grabbing;
+}
+
+.matrix svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.matrix .corner {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 8px 10px;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--soft);
+}
+
+.matrix .axes {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  column-gap: 10px;
+  align-items: baseline;
+}
+
+.matrix .corner b {
+  font-weight: 600;
+  color: var(--text);
+}
+
+@container (width < 12em) {
+  .matrix .axes:lang(en) {
+    grid-template-columns: 1fr;
+  }
+
+  .matrix .axes:lang(en) b:not(:first-child) {
+    margin-top: 4px;
+  }
+}
+
+.matrix .top {
+  grid-area: 1 / 2;
+  border-left: 1px solid var(--rule);
+}
+
+.matrix .side {
+  grid-area: 2 / 1;
+  border-top: 1px solid var(--rule);
+}
+
+.matrix .cells {
+  grid-area: 2 / 2;
+  overflow: hidden;
+  border: solid var(--rule);
+  border-width: 1px 0 0 1px;
+}

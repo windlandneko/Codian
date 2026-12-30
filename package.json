@@ -1,0 +1,732 @@
+{
+  "name": "codian",
+  "displayName": "Codian",
+  "version": "0.1.0",
+  "description": "An interactive, local-first canvas for exploring code dependencies and architecture.",
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "architecture",
+    "code-visualization",
+    "dependency-graph",
+    "developer-tools",
+    "markdown",
+    "static-analysis"
+  ],
+  "homepage": "https://github.com/windlandneko/Codian#readme",
+  "bugs": {
+    "url": "https://github.com/windlandneko/Codian/issues"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "windlandneko",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/windlandneko/Codian.git"
+  },
+  "publisher": "windlandneko",
+  "bin": {
+    "codian": "./cli.js"
+  },
+  "files": [
+    "analysis",
+    "i18n",
+    "board",
+    "cli.js",
+    "render.js",
+    "store.js",
+    "skills/codian/references/board-format.md",
+    "skills/codian/references/board-format.en.md",
+    "NOTICE",
+    "ui/scene",
+    "ui/store.js"
+  ],
+  "type": "module",
+  "main": "./extension/index.js",
+  "scripts": {
+    "test": "node --test \"test/**/*.test.js\"",
+    "test:vscode": "pnpm build && node test/vscode.cjs",
+    "lint": "oxfmt --check . && oxlint .",
+    "build": "vite build --outDir dist/web",
+    "vsix": "pnpm build && node scripts/package.js"
+  },
+  "dependencies": {
+    "@iconify-json/codicon": "^1.2.80",
+    "@iconify-json/vscode-icons": "^1.2.111",
+    "@lumis-sh/wasm-zig": "0.26.4",
+    "@repomix/tree-sitter-wasms": "^0.1.20",
+    "@resvg/resvg-js": "^2.6.2",
+    "css-select": "^7.0.0",
+    "htmlparser2": "^12.0.0",
+    "i18next": "^27.2.17",
+    "libavoid-js": "^0.5.0",
+    "lucide-react": "^1.96.0",
+    "memoize-one": "^7.0.0",
+    "postcss": "^8.5.35",
+    "postcss-scss": "^4.0.9",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "rolldown": "1.6.0",
+    "smol-toml": "^1.9.1",
+    "typescript": "5.9.3",
+    "vite": "^8.4.6",
+    "vscode-jsonrpc": "^10.0.2",
+    "web-tree-sitter": "^0.27.3",
+    "wgsl_reflect": "1.8.0",
+    "which": "^7.0.0",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^4.1.1",
+    "oxfmt": "0.85.0",
+    "oxlint": "1.100.0"
+  },
+  "contributes": {
+    "configuration": {
+      "title": "Codian",
+      "properties": {
+        "codian.canvas.mouseWheelAction": {
+          "type": "string",
+          "enum": [
+            "pan",
+            "zoom"
+          ],
+          "default": "pan",
+          "scope": "resource",
+          "description": "%mouseWheelAction%",
+          "enumDescriptions": [
+            "%wheelPan%",
+            "%wheelZoom%"
+          ]
+        }
+      }
+    },
+    "customEditors": [
+      {
+        "viewType": "codian.canvas",
+        "displayName": "Codian",
+        "selector": [
+          {
+            "filenamePattern": "**/.codian/*.md"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "viewsContainers": {
+      "secondarySidebar": [
+        {
+          "id": "codian",
+          "title": "Codian",
+          "icon": "extension/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "codian": [
+        {
+          "id": "codian.welcome",
+          "name": "%inspector%",
+          "when": "!codian.hasBoard"
+        },
+        {
+          "type": "webview",
+          "id": "codian.inspector",
+          "name": "%inspector%",
+          "initialSize": 1,
+          "when": "codian.hasBoard"
+        },
+        {
+          "id": "codian.invalid",
+          "name": "%view.invalid%",
+          "when": "codian.invalid",
+          "initialSize": 1
+        },
+        {
+          "id": "codian.properties",
+          "name": "%view.properties%",
+          "when": "codian.properties",
+          "initialSize": 1
+        },
+        {
+          "id": "codian.baseline",
+          "name": "%view.baseline%",
+          "when": "codian.baseline",
+          "initialSize": 1
+        },
+        {
+          "id": "codian.violations",
+          "name": "%view.violations%",
+          "when": "codian.violations",
+          "initialSize": 1
+        },
+        {
+          "id": "codian.cards",
+          "name": "%view.cards%",
+          "when": "codian.cards",
+          "initialSize": 2
+        },
+        {
+          "id": "codian.files",
+          "name": "%view.files%",
+          "when": "codian.files",
+          "initialSize": 2
+        },
+        {
+          "id": "codian.into",
+          "name": "%view.into%",
+          "when": "codian.into",
+          "initialSize": 1
+        },
+        {
+          "id": "codian.out",
+          "name": "%view.out%",
+          "when": "codian.out",
+          "initialSize": 1
+        },
+        {
+          "id": "codian.refs",
+          "name": "%view.refs%",
+          "when": "codian.refs",
+          "initialSize": 2
+        },
+        {
+          "id": "codian.reverse",
+          "name": "%view.reverse%",
+          "when": "codian.reverse",
+          "initialSize": 1
+        },
+        {
+          "id": "codian.impact",
+          "name": "%view.impact%",
+          "when": "codian.impact",
+          "initialSize": 1
+        },
+        {
+          "id": "codian.symbols",
+          "name": "%view.symbols%",
+          "when": "codian.symbols",
+          "initialSize": 1,
+          "visibility": "collapsed"
+        },
+        {
+          "id": "codian.findings",
+          "name": "%view.findings%",
+          "when": "codian.findings",
+          "initialSize": 2
+        },
+        {
+          "id": "codian.hotspots",
+          "name": "%view.hotspots%",
+          "when": "codian.hotspots",
+          "initialSize": 1,
+          "visibility": "collapsed"
+        },
+        {
+          "id": "codian.mutual",
+          "name": "%view.mutual%",
+          "when": "codian.mutual",
+          "initialSize": 1,
+          "visibility": "collapsed"
+        },
+        {
+          "id": "codian.strays",
+          "name": "%view.strays%",
+          "when": "codian.strays",
+          "initialSize": 1,
+          "visibility": "collapsed"
+        },
+        {
+          "id": "codian.weight",
+          "name": "%view.weight%",
+          "when": "codian.weight",
+          "initialSize": 1,
+          "visibility": "collapsed"
+        },
+        {
+          "id": "codian.uncovered",
+          "name": "%view.uncovered%",
+          "when": "codian.uncovered",
+          "initialSize": 1,
+          "visibility": "collapsed"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "codian.create",
+        "title": "%create%",
+        "category": "Codian"
+      },
+      {
+        "command": "codian.copyBoardPrompt",
+        "title": "%copyBoardPrompt%",
+        "category": "Codian"
+      },
+      {
+        "command": "codian.reveal",
+        "title": "%reveal%",
+        "category": "Codian"
+      },
+      {
+        "command": "codian.refresh",
+        "title": "%refresh%",
+        "category": "Codian",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "codian.back",
+        "title": "%back%",
+        "category": "Codian",
+        "icon": "$(arrow-left)"
+      },
+      {
+        "command": "codian.inspect",
+        "title": "%inspect%",
+        "category": "Codian",
+        "icon": "$(layout-sidebar-right)"
+      },
+      {
+        "command": "codian.goTo",
+        "title": "%goTo%",
+        "category": "Codian"
+      },
+      {
+        "command": "codian.fit",
+        "title": "%fit%",
+        "category": "Codian"
+      },
+      {
+        "command": "codian.switchView",
+        "title": "%switchView%",
+        "category": "Codian"
+      },
+      {
+        "command": "codian.add",
+        "title": "%add%",
+        "category": "Codian"
+      },
+      {
+        "command": "codian.frameSelection",
+        "title": "%frameSelection%",
+        "category": "Codian"
+      },
+      {
+        "command": "codian.arrange",
+        "title": "%arrange%",
+        "category": "Codian"
+      },
+      {
+        "command": "codian.collapseCards",
+        "title": "%collapseCards%",
+        "category": "Codian"
+      },
+      {
+        "command": "codian.expandCards",
+        "title": "%expandCards%",
+        "category": "Codian"
+      },
+      {
+        "command": "codian.collapseSymbols",
+        "title": "%collapseSymbols%",
+        "category": "Codian"
+      },
+      {
+        "command": "codian.expandSymbols",
+        "title": "%expandSymbols%",
+        "category": "Codian"
+      },
+      {
+        "command": "codian.copyImage",
+        "title": "%copyImage%",
+        "category": "Codian"
+      },
+      {
+        "command": "codian.exportSvg",
+        "title": "%exportSvg%",
+        "category": "Codian"
+      },
+      {
+        "command": "codian.draft",
+        "title": "%draft%",
+        "category": "Codian"
+      },
+      {
+        "command": "codian.copyMarkdown",
+        "title": "%copyMarkdown%",
+        "category": "Codian"
+      },
+      {
+        "command": "codian.copyForAgent",
+        "title": "%copyForAgent%",
+        "category": "Codian"
+      },
+      {
+        "command": "codian.detail.references",
+        "title": "%detail.references%",
+        "category": "Codian",
+        "icon": "$(references)"
+      },
+      {
+        "command": "codian.detail.incoming",
+        "title": "%detail.incoming%",
+        "category": "Codian",
+        "icon": "$(call-incoming)"
+      },
+      {
+        "command": "codian.detail.outgoing",
+        "title": "%detail.outgoing%",
+        "category": "Codian",
+        "icon": "$(call-outgoing)"
+      },
+      {
+        "command": "codian.detail.outline",
+        "title": "%detail.outline%",
+        "category": "Codian",
+        "icon": "$(list-tree)"
+      },
+      {
+        "command": "codian.detail.preview",
+        "title": "%detail.preview%",
+        "category": "Codian",
+        "icon": "$(go-to-file)"
+      },
+      {
+        "command": "codian.detail.rename",
+        "title": "%detail.rename%",
+        "category": "Codian",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "codian.detail.text",
+        "title": "%detail.text%",
+        "category": "Codian",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "codian.detail.note",
+        "title": "%detail.note%",
+        "category": "Codian",
+        "icon": "$(note)"
+      },
+      {
+        "command": "codian.detail.rules",
+        "title": "%detail.rules%",
+        "category": "Codian",
+        "icon": "$(shield)"
+      },
+      {
+        "command": "codian.detail.copy",
+        "title": "%detail.copy%",
+        "category": "Codian",
+        "icon": "$(copy)"
+      },
+      {
+        "command": "codian.detail.updateBaseline",
+        "title": "%detail.updateBaseline%",
+        "category": "Codian",
+        "icon": "$(git-compare)"
+      },
+      {
+        "command": "codian.detail.saveBaseline",
+        "title": "%detail.saveBaseline%",
+        "category": "Codian",
+        "icon": "$(save)"
+      },
+      {
+        "command": "codian.invoke",
+        "title": "%invoke%",
+        "category": "Codian",
+        "icon": "$(target)"
+      },
+      {
+        "command": "codian.source",
+        "title": "%source%",
+        "category": "Codian",
+        "icon": "$(go-to-file)"
+      },
+      {
+        "command": "codian.definition",
+        "title": "%definition%",
+        "category": "Codian",
+        "icon": "$(symbol-method)"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "codian.reveal",
+          "when": "!explorerResourceIsFolder && resourceScheme == file"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "codian.refresh",
+          "when": "activeCustomEditorId == codian.canvas"
+        },
+        {
+          "command": "codian.back",
+          "when": "activeCustomEditorId == codian.canvas && codian.preview",
+          "group": "navigation@1"
+        },
+        {
+          "command": "codian.inspect",
+          "when": "activeCustomEditorId == codian.canvas",
+          "group": "navigation@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "codian.back",
+          "when": "activeCustomEditorId == codian.canvas && codian.preview"
+        },
+        {
+          "command": "codian.inspect",
+          "when": "activeCustomEditorId == codian.canvas"
+        },
+        {
+          "command": "codian.reveal",
+          "when": "resourceScheme == file && activeCustomEditorId != codian.canvas"
+        },
+        {
+          "command": "codian.refresh",
+          "when": "activeCustomEditorId == codian.canvas"
+        },
+        {
+          "command": "codian.goTo",
+          "when": "activeCustomEditorId == codian.canvas && codian.page"
+        },
+        {
+          "command": "codian.fit",
+          "when": "activeCustomEditorId == codian.canvas && codian.page"
+        },
+        {
+          "command": "codian.switchView",
+          "when": "activeCustomEditorId == codian.canvas && codian.page"
+        },
+        {
+          "command": "codian.add",
+          "when": "activeCustomEditorId == codian.canvas && codian.page == canvas && codian.preview != block"
+        },
+        {
+          "command": "codian.frameSelection",
+          "when": "activeCustomEditorId == codian.canvas && codian.page == canvas && codian.frame"
+        },
+        {
+          "command": "codian.arrange",
+          "when": "activeCustomEditorId == codian.canvas && codian.page == canvas"
+        },
+        {
+          "command": "codian.collapseCards",
+          "when": "activeCustomEditorId == codian.canvas && codian.page == canvas && codian.preview != block"
+        },
+        {
+          "command": "codian.expandCards",
+          "when": "activeCustomEditorId == codian.canvas && codian.page == canvas && codian.preview != block"
+        },
+        {
+          "command": "codian.collapseSymbols",
+          "when": "activeCustomEditorId == codian.canvas && codian.page == canvas && codian.preview != block"
+        },
+        {
+          "command": "codian.expandSymbols",
+          "when": "activeCustomEditorId == codian.canvas && codian.page == canvas && codian.preview != block"
+        },
+        {
+          "command": "codian.copyImage",
+          "when": "activeCustomEditorId == codian.canvas && codian.page == canvas"
+        },
+        {
+          "command": "codian.exportSvg",
+          "when": "activeCustomEditorId == codian.canvas && codian.page == canvas"
+        },
+        {
+          "command": "codian.copyMarkdown",
+          "when": "activeCustomEditorId == codian.canvas && codian.page"
+        },
+        {
+          "command": "codian.copyForAgent",
+          "when": "activeCustomEditorId == codian.canvas && codian.page"
+        },
+        {
+          "command": "codian.detail.references",
+          "when": "false"
+        },
+        {
+          "command": "codian.detail.incoming",
+          "when": "false"
+        },
+        {
+          "command": "codian.detail.outgoing",
+          "when": "false"
+        },
+        {
+          "command": "codian.detail.outline",
+          "when": "false"
+        },
+        {
+          "command": "codian.detail.preview",
+          "when": "false"
+        },
+        {
+          "command": "codian.detail.rename",
+          "when": "false"
+        },
+        {
+          "command": "codian.detail.text",
+          "when": "false"
+        },
+        {
+          "command": "codian.detail.note",
+          "when": "false"
+        },
+        {
+          "command": "codian.detail.rules",
+          "when": "false"
+        },
+        {
+          "command": "codian.detail.copy",
+          "when": "false"
+        },
+        {
+          "command": "codian.detail.updateBaseline",
+          "when": "false"
+        },
+        {
+          "command": "codian.detail.saveBaseline",
+          "when": "false"
+        },
+        {
+          "command": "codian.invoke",
+          "when": "false"
+        },
+        {
+          "command": "codian.source",
+          "when": "false"
+        },
+        {
+          "command": "codian.definition",
+          "when": "false"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "codian.reveal",
+          "when": "resourceScheme == file",
+          "group": "navigation@8"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "codian.refresh",
+          "when": "view == codian.findings",
+          "group": "navigation@9"
+        },
+        {
+          "command": "codian.detail.references",
+          "when": "view == codian.into && codian.detail.references",
+          "group": "navigation@2"
+        },
+        {
+          "command": "codian.detail.incoming",
+          "when": "view == codian.into && codian.detail.incoming",
+          "group": "navigation@1"
+        },
+        {
+          "command": "codian.detail.outgoing",
+          "when": "view == codian.out && codian.detail.outgoing",
+          "group": "navigation@1"
+        },
+        {
+          "command": "codian.detail.outline",
+          "when": "view == codian.symbols && codian.detail.outline",
+          "group": "navigation@1"
+        },
+        {
+          "command": "codian.detail.preview",
+          "when": "view == codian.inspector && codian.detail.preview",
+          "group": "navigation@4"
+        },
+        {
+          "command": "codian.detail.rename",
+          "when": "view == codian.inspector && codian.detail.rename",
+          "group": "navigation@5"
+        },
+        {
+          "command": "codian.detail.text",
+          "when": "view == codian.inspector && codian.detail.text",
+          "group": "navigation@6"
+        },
+        {
+          "command": "codian.detail.note",
+          "when": "view == codian.inspector && codian.detail.note",
+          "group": "navigation@7"
+        },
+        {
+          "command": "codian.detail.rules",
+          "when": "view == codian.inspector && codian.detail.rules",
+          "group": "navigation@8"
+        },
+        {
+          "command": "codian.detail.copy",
+          "when": "view == codian.inspector && codian.detail.copy",
+          "group": "navigation@9"
+        },
+        {
+          "command": "codian.detail.updateBaseline",
+          "when": "view == codian.baseline && codian.detail.updateBaseline",
+          "group": "navigation@10"
+        },
+        {
+          "command": "codian.detail.saveBaseline",
+          "when": "view == codian.baseline && codian.detail.saveBaseline",
+          "group": "navigation@11"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "codian.invoke",
+          "when": "viewItem == codian.relation || viewItem == codian.finding",
+          "group": "inline"
+        },
+        {
+          "command": "codian.source",
+          "when": "(viewItem == codian.file || viewItem == codian.relation || viewItem == codian.symbol)",
+          "group": "inline"
+        },
+        {
+          "command": "codian.definition",
+          "when": "viewItem == codian.reference",
+          "group": "inline"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "codian.welcome",
+        "contents": "%welcome.empty%",
+        "when": "workspaceFolderCount == 0"
+      },
+      {
+        "view": "codian.welcome",
+        "contents": "%welcome.project%",
+        "when": "workspaceFolderCount != 0"
+      }
+    ]
+  },
+  "icon": "extension/icon.png",
+  "engines": {
+    "node": ">=24",
+    "vscode": "^1.120.0"
+  },
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    },
+    "virtualWorkspaces": {
+      "supported": false
+    }
+  }
+}

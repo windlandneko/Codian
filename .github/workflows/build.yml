@@ -1,0 +1,35 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, ubuntu-24.04-arm, macos-15, macos-15-intel, windows-2025, windows-11-arm]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 12
+      - run: pnpm install --frozen-lockfile
+      - if: matrix.os == 'ubuntu-24.04'
+        run: pnpm lint && pnpm test
+      - run: pnpm vsix
+      - uses: actions/upload-artifact@v7
+        with:
+          name: codian-${{ matrix.os }}
+          path: dist/*.vsix
+          if-no-files-found: error

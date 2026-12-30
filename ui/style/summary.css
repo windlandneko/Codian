@@ -1,0 +1,66 @@
+body[data-view='inspector'] {
+  background: var(--panel);
+  padding: 6px 14px;
+  overflow: auto;
+  scrollbar-width: thin;
+  font-size: 12px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+.subject h1 {
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.subject button:hover {
+  text-decoration: underline;
+  color: var(--vscode-textLink-activeForeground);
+}
+[data-view='inspector'] p {
+  color: var(--soft);
+  overflow-wrap: anywhere;
+  margin-top: 3px;
+}
+.note {
+  white-space: pre-line;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.totals {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  margin-top: 6px;
+  color: var(--soft);
+}
+.totals span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.chart {
+  display: block;
+  width: 100%;
+  margin-top: 7px;
+}
+.chart svg {
+  display: block;
+}
+.chart:has(g:hover) g:not(:hover) {
+  opacity: 0.5;
+}
+[data-view='inspector'] button {
+  cursor: pointer;
+}
+@media (max-height: 171px) {
+  body[data-view='inspector']:has(.chart) {
+    padding-block: 2px;
+    line-height: 1.3;
+  }
+  .totals,
+  .chart {
+    margin-top: 3px;
+  }
+}

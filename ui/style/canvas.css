@@ -1,0 +1,75 @@
+.canvas {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+}
+
+.canvas > svg {
+  text-rendering: geometricPrecision;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.canvas[data-tool='hand'],
+.canvas[data-space] {
+  cursor: grab;
+}
+
+.canvas[data-tool='block'],
+.canvas[data-tool='rect'],
+.canvas[data-tool='ellipse'],
+.canvas[data-tool='arrow'],
+.canvas[data-tool='pen'] {
+  cursor: crosshair;
+}
+
+.canvas[data-tool='text'] {
+  cursor: text;
+}
+
+.canvas [data-resize='w'],
+.canvas [data-resize='e'] {
+  cursor: ew-resize;
+}
+
+.canvas:not([data-tool='select']) :is([data-resize], [data-corner], [data-drag-selection]),
+.canvas[data-space] :is([data-resize], [data-corner], [data-drag-selection]) {
+  pointer-events: none;
+}
+
+.canvas[data-grabbing] {
+  cursor: grabbing;
+}
+
+.canvas[data-link][data-tool] [data-way],
+.canvas[data-link] [data-go] {
+  cursor: pointer;
+}
+
+.canvas[data-link] [data-go]:hover {
+  text-decoration: underline;
+}
+
+.editor {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  line-height: 1.4;
+  text-rendering: geometricPrecision;
+  resize: none;
+  overflow: hidden;
+  field-sizing: content;
+  border-radius: 5px;
+  outline: 1px solid var(--out);
+  outline-offset: 2px;
+  user-select: text;
+}

@@ -1,0 +1,33 @@
+menu {
+  position: fixed;
+  z-index: 9;
+  margin: 0;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  box-shadow: 0 10px 32px rgb(0 0 0 / 0.16);
+  display: flex;
+  flex-direction: column;
+  min-width: 180px;
+  padding: 5px;
+  user-select: none;
+}
+
+menu button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 2px 9px;
+}
+
+menu button:hover {
+  background: var(--hover);
+}
+
+menu hr {
+  width: calc(100% - 8px);
+  margin: 4px;
+  border: 0;
+  border-top: 1px solid var(--rule);
+}
